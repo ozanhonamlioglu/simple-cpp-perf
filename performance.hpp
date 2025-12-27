@@ -24,9 +24,9 @@ namespace performance {
         return std::chrono::high_resolution_clock::now();
     }
 
-    inline std::chrono::milliseconds end(TimePoint startTime) {
-        auto endTime = std::chrono::steady_clock::now();
-        auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime);
+    inline std::chrono::milliseconds end(const TimePoint start_time) {
+        const auto end_time = std::chrono::steady_clock::now();
+        const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time);
 
         std::cout << "Total execution time: "
                 << duration.count()
